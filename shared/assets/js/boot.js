@@ -65,56 +65,52 @@ function load(path){return new Promise((resolve,reject)=>{
  script.onerror=()=>reject(new Error('Datei konnte nicht geladen werden: '+path));
  document.head.append(script);
 })}
-function home(){
- root.replaceChildren();
- // Homepage/selection header has no course-specific controls.
- const headerMount=document.createElement('div');headerMount.className='lc-home-header';
- headerMount.innerHTML=window.LC_HEADER({mode:'overview',locale:window.LC_I18N.locale});
- const header=headerMount.firstElementChild;root.append(header);
- langInit();installBrandImage(header);installOverviewTheme(header);
- const main=document.createElement('main');main.className='lc-home';
- const h=document.createElement('h1');h.className='sr-only';h.textContent=tr('home.select');main.append(h);
- // Keep alphabetical canonical course order within each educational level.
- for(const [level,labelDe,labelEn] of [
-  ['university','Universität','University'],['school','Schule','School']]){
-  const variants=new Map();
-  for(const c of catalog.filter(c=>c.id.startsWith(level+'_'))){
-   const key=window.LC_URL.publicCourse(c.id),old=variants.get(key);
-   if(!old||c.language===window.LC_I18N.locale)variants.set(key,c);
-  }
-  const entries=[...variants.values()].sort((a,b)=>window.LC_URL.publicCourse(a.id).localeCompare(window.LC_URL.publicCourse(b.id),'en'));
-  if(!entries.length)continue;
-  const section=document.createElement('section');section.className='lc-home-course-section';
-  const heading=document.createElement('h2');heading.className='lc-home-level';
-  heading.textContent=window.LC_I18N.locale==='de'?labelDe:labelEn;section.append(heading);
-  const grid=document.createElement('div');grid.className='lc-cards';grid.setAttribute('aria-label',heading.textContent);
-  for(const c of entries){
-   const card=document.createElement('article');card.className='lc-course-card';
-   const locale=window.LC_I18N.locale,logical=window.LC_URL.publicCourse(c.id);
-   // The selected language variant already carries its curated display title.
-   const displayTitle=c.title;
-   const href='index.html'+window.LC_URL.toURL(c.id,null,window.LernkursTheme.current,window.LC_I18N.locale,c.language);
-   if(c.image){
-    const visual=document.createElement('a');visual.href=href;visual.className='lc-card-image-link';
-    visual.setAttribute('aria-label',tr('home.open',{title:displayTitle}));
-    const img=document.createElement('img');img.className='lc-card-image';img.src=c.image;
-    img.alt=tr('home.cover',{title:displayTitle});img.loading='lazy';img.decoding='async';
-    visual.append(img);card.append(visual);
-   }
-   const desc=document.createElement('div');desc.className='lc-card-body';
-   const h2=document.createElement('h3');const a=document.createElement('a');a.href=href;a.textContent=displayTitle;h2.append(a);desc.append(h2);
-   const summary=document.createElement('p');summary.textContent=tr(c.modules===1?'home.module_one':'home.modules',{count:c.modules})+' · '+tr(c.lessons===1?'home.lesson_one':'home.lessons',{count:c.lessons})+' · '+tr(c.documents===1?'home.document_one':'home.documents',{count:c.documents});desc.append(summary);
-   const langs=[...new Set(catalog.filter(v=>window.LC_URL.publicCourse(v.id)===logical).map(v=>v.language))];
-   const label=code=>code==='de'?tr('home.language.de'):code==='en'?tr('home.language.en'):code;
-   const available=document.createElement('p');available.className='lc-card-languages';available.textContent=tr('home.languages')+': '+[...langs].sort((a,b)=>(a===locale?-1:b===locale?1:a.localeCompare(b))).map(label).join(', ');desc.append(available);
-   card.append(desc);grid.append(card);
-  }
-  section.append(grid);main.append(section);
+async function home(){
+ root.replaceChildren();const locale=window.LC_I18N.locale, de=locale==='de';
+ const t=(a,b)=>de?a:b, local=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname);
+ const subjectMap={"school_computer_science":"school","school_mathematics":"school","school_physics":"school","university_aerospace_engineering":"engineering","university_architecture_and_building_information_modeling":"engineering","university_biology":"science","university_business_information_systems":"business","university_business_administration":"business","university_chemistry":"science","university_civil_engineering":"engineering","university_computer_science":"computing","university_data_science_and_artificial_intelligence":"computing","university_electrical_engineering_core":"engineering","university_electrical_engineering":"engineering","university_embedded_systems":"engineering","university_energy_systems_and_grid_engineering":"engineering","university_general_engineering":"engineering","university_mathematics":"science","university_mechanical_engineering":"engineering","university_physics":"science","university_robotics_and_autonomous_systems":"engineering","university_satellite_technology_and_space_systems_engineering":"engineering","school_chemistry":"school","school_geography":"school","school_history":"school","university_astronomy":"science","university_mechatronics":"engineering","university_industrial_engineering":"engineering","school_biology":"school","university_artificial_intelligence":"computing","university_library_and_information_science":"humanities","university_linguistics":"humanities","university_archaeology":"humanities","university_art_history":"humanities","university_microsystems_technology":"engineering","university_astrophysics":"science","university_ethnology":"humanities","university_communication_and_media_studies":"humanities","university_control_and_automation_engineering":"engineering","university_economics":"business","university_geology":"science","university_scientific_computing":"computing","university_materials_science":"engineering","university_geography":"science","university_geophysics":"science","university_history":"humanities","university_theoretical_computer_science":"computing","university_computational_linguistics":"computing","university_computer_graphics":"computing"};
+ const subjectGroup=c=>c.id.startsWith("school_")?"school":subjectMap[c.id.replace(/_(de|en)$/," ").trim().replace(/-/g,"_")]||"other";
+ const groups=[["science", "Naturwissenschaften & Mathematik", "Natural sciences & mathematics"], ["computing", "Informatik & KI", "Computer science & AI"], ["engineering", "Ingenieurwissenschaften & Architektur", "Engineering & architecture"], ["business", "Wirtschaft", "Business & economics"], ["humanities", "Geistes-, Kultur- & Sozialwissenschaften", "Humanities, arts & social sciences"], ["other", "Weitere Fachbereiche", "Other subject areas"], ["school", "Schule", "School"]];const available=new Map();
+ const headerMount=document.createElement('div');headerMount.className='lc-home-header';headerMount.innerHTML=window.LC_HEADER({mode:'overview',locale});const header=headerMount.firstElementChild;root.append(header);langInit();installBrandImage(header);installOverviewTheme(header);const switcher=header.querySelector('#lc-language-switch');if(switcher){const nav=document.createElement('nav');nav.className='overview-lang-switch';nav.setAttribute('aria-label',t('Sprache','Language'));for(const lang of ['en','de']){const a=document.createElement('a');a.textContent=lang.toUpperCase();a.dataset.lcLanguageTarget=lang;a.title=t(lang==='en'?'Englische Sprachversion':'Deutsche Sprachversion',lang==='en'?'English version':'German version');a.href='index.html'+window.LC_URL.toURL('',null,window.LernkursTheme.current,lang,lang);if(locale===lang)a.setAttribute('aria-current','page');nav.append(a);if(lang==='en')nav.append(document.createTextNode(' / '));}switcher.replaceWith(nav);}
+ const main=document.createElement('main');main.className='lc-home overview-home';root.append(main);
+ main.innerHTML=`<p class="overview-kicker">LEARNING COURSES</p><h1>${t('Kursübersicht','Course overview')}</h1><p>${t('Lernkurse für Universität und Schule, nach Fachbereichen geordnet.','Courses for university and school, grouped by subject.')}</p><div class="overview-state"><p class="overview-notice" id="availability" role="status">${t('Lokale Kursdateien werden geprüft …','Checking local course files …')}</p><div id="counts" aria-live="polite"></div></div><div class="overview-tools"><label class="overview-search"><input id="course-search" type="search" aria-label="${t('Kurse suchen','Search courses')}" placeholder="${t('Kurse suchen …','Search courses …')}"></label><label id="local-filter"><input id="only-local" type="checkbox"> ${t('Nur lokal verfügbare','Locally available only')}</label></div><nav class="overview-jump" aria-label="${t('Fachbereiche','Subject areas')}">${groups.filter(([key])=>catalog.some(c=>subjectGroup(c)===key)).map(([key,gde,gen])=>`<a href="#subject-${key}">${t(gde,gen)}</a>`).join('')}</nav><div id="group-list"></div><p class="overview-note"><a href="shared/pages/${locale}/anleitung.html">${t('Offline-Anleitung','Offline guide')}</a> · <a href="https://monowlith-com.github.io/">${t('Monowlith – Startseite','Monowlith – Home')}</a></p>`;
+ const list=main.querySelector('#group-list'), search=main.querySelector('#course-search'), filter=main.querySelector('#only-local');
+ const footer=document.createElement('footer');footer.className='site-footer';footer.id='lc-project-footer';footer.setAttribute('role','contentinfo');projectFooter(footer);root.append(footer);window.LernkursTheme?.updateLinks();
+ const byCourse=new Map();for(const c of catalog){const key=window.LC_URL.publicCourse(c.id);if(!byCourse.has(key))byCourse.set(key,[]);byCourse.get(key).push(c)}
+ function link(c){const q=window.LC_URL.toURL(c.id,null,window.LernkursTheme.current,locale,c.language);return local&&available.get(c.id)===false?'https://monowlith-com.github.io/learning-courses/index.html'+q:'index.html'+q;}
+ function render(){
+  const openGroups=new Map([...list.querySelectorAll('details')].map(d=>[d.id,d.open]));const query=search.value.trim().toLocaleLowerCase(locale);list.replaceChildren();let visible=0, universityHeading=false;
+  for(const [key,gde,gen] of groups){const items=[...byCourse.values()].filter(v=>subjectGroup(v[0])===key).filter(v=>!query||v.some(c=>c.title.toLocaleLowerCase(locale).includes(query))).filter(v=>!filter.checked||v.some(c=>available.get(c.id)===true)).sort((a,b)=>(a.find(c=>c.language===locale)||a[0]).title.localeCompare((b.find(c=>c.language===locale)||b[0]).title,locale));if(!items.length)continue;
+   if(key!=='school'&&!universityHeading){const h=document.createElement('h2');h.className='overview-level';h.textContent=t('Universität','University');list.append(h);universityHeading=true;}
+   const section=document.createElement('details');section.id='subject-'+key;section.open=openGroups.get(section.id)??true;section.className='overview-group';const summary=document.createElement('summary');const heading=document.createElement('span');heading.textContent=t(gde,gen);const count=document.createElement('span');count.className='overview-group-count';count.textContent=items.length+' '+t('Kurse','courses');summary.append(heading,count);section.append(summary);const grid=document.createElement('div');grid.className='lc-cards';section.append(grid);
+   for(const variants of items){visible++;const preferred=variants.find(c=>c.language===locale)||variants[0];const localVariants=variants.filter(c=>available.get(c.id)===true);const checking=local&&variants.some(c=>!available.has(c.id));const selected=localVariants.find(c=>c.language===locale)||localVariants[0]||preferred;const card=document.createElement('article');card.className='lc-course-card overview-card'+(local&&!checking&&!localVariants.length?' overview-remote':'');
+    const imageLink=document.createElement('a');imageLink.href=link(selected);imageLink.className='lc-card-image-link overview-cover';imageLink.setAttribute('aria-label',selected.title);if(imageLink.href.startsWith('https://monowlith-com.github.io/'))imageLink.dataset.onlineCheck='https://monowlith-com.github.io/'+selected.metadata.slice(3);const img=document.createElement('img');img.className='lc-card-image';img.src=preferred.image;img.alt='';imageLink.append(img);if(local&&!checking&&!localVariants.length){const overlay=document.createElement('span');overlay.className='overview-overlay';overlay.textContent=t('Lokal nicht verfügbar · Online öffnen','Not local · Open online');imageLink.append(overlay)}card.append(imageLink);
+    const body=document.createElement('div');body.className='lc-card-body';const h=document.createElement('h3'), title=document.createElement('a');title.href=link(selected);if(title.href.startsWith('https://monowlith-com.github.io/'))title.dataset.onlineCheck='https://monowlith-com.github.io/'+selected.metadata.slice(3);title.textContent=preferred.title.replace(/^(Universität|University|Schule|School)\s*[·–-]\s*/,'');h.append(title);body.append(h);
+    const p=document.createElement('p');p.className='overview-meta';p.textContent=`${preferred.modules} ${t('Module','modules')} · ${preferred.lessons} ${t('Lektionen','lessons')} · ${preferred.documents} ${t('Dokumente','documents')}`;body.append(p);
+    const status=document.createElement('p');status.className='overview-status';status.textContent=!local?t('Online-Katalog','Online catalogue'):checking?t('Wird geprüft …','Checking …'):localVariants.length===variants.length?t('Lokal verfügbar','Available locally'):localVariants.length?t('Lokal verfügbar','Available locally')+' ('+localVariants.map(c=>c.language.toUpperCase()).join(' / ')+')':t('Nicht lokal vorhanden · Online-Link benötigt Internet','Not local · Online link needs internet');if(localVariants.length)status.classList.add('overview-status-local');body.append(status);card.append(body);grid.append(card);
+   }list.append(section);
+  }if(!visible){const p=document.createElement('p');p.textContent=t('Keine passenden Kurse.','No matching courses.');list.append(p)}
+  const ready=[...byCourse.values()].filter(v=>v.some(c=>available.get(c.id)===true)).length;main.querySelector('#counts').textContent=local?`${byCourse.size} ${t('Kurse','courses')} · ${available.size<catalog.length?t('Verfügbarkeit wird geprüft','Checking availability'):ready+' '+t('lokal','local')+' · '+(byCourse.size-ready)+' '+t('nicht lokal','not local')}`:`${byCourse.size} ${t('Kurse','courses')}`;
  }
- root.append(main);
- const footer=document.createElement('footer');footer.className='site-footer';
- footer.id='lc-project-footer';footer.setAttribute('role','contentinfo');projectFooter(footer);root.append(footer);
- window.LernkursTheme?.updateLinks();
+ main.addEventListener('click',async function(event){
+  const a=event.target.closest('a[data-online-check]');if(!a)return;
+  event.preventDefault();
+  const remote=a.dataset.onlineCheck, destination=a.href;
+  if(navigator.onLine===false){window.alert(t('Keine Internetverbindung erkannt. Dieser Kurs ist lokal nicht installiert.','No internet connection detected. This course is not installed locally.'));return;}
+  a.setAttribute('aria-busy','true');
+  try{
+   const response=await fetch(remote,{method:'GET',mode:'cors',cache:'no-store'});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   window.location.href=destination;
+  }catch(error){
+   // CORS can block a legitimate server. Do not equate that browser restriction with an offline repository.
+   const message=t('Online-Verfügbarkeit konnte nicht bestätigt werden. Trotzdem online öffnen?','Online availability could not be verified. Open the online version anyway?');
+   if(window.confirm(message))window.location.href=destination;
+  }finally{a.removeAttribute('aria-busy');}
+ });
+ main.querySelector('.overview-jump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;let target=list.querySelector(a.getAttribute('href'));if(!target){search.value='';filter.checked=false;render();target=list.querySelector(a.getAttribute('href'));}if(target)target.open=true;});search.addEventListener('input',render);filter.addEventListener('change',render);filter.disabled=true;main.querySelector('#local-filter').hidden=!local;render();
+ if(local){for(let i=0;i<catalog.length;i+=8){await Promise.all(catalog.slice(i,i+8).map(async c=>{try{await load(c.metadata);const m=window.LC_META?.[c.id];available.set(c.id,!!m&&m.schema===1&&Array.isArray(m.chunks)&&Array.isArray(m.documents))}catch(e){available.set(c.id,false)}}))}filter.disabled=false;main.querySelector('#availability').textContent=t('Lokale Ansicht: Vorhandene Kurse öffnen offline. Für nicht installierte Kurse wird der Online-Link angeboten; ob der Server erreichbar ist, wird beim Öffnen geprüft.','Local view: Installed courses open offline. Missing courses link to the online version; server availability is checked when opening.');}
+ else main.querySelector('#availability').textContent=t('Online-Katalog · Kurse nach Fachbereichen','Online catalogue · courses by subject');render();
 }
 
 async function start(c){

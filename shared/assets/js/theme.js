@@ -15,6 +15,10 @@
   const here=new URLSearchParams(location.search);
   document.querySelectorAll('a[href]').forEach(a=>{
    const href=a.getAttribute('href')||'';
+   const targetLanguage=a.dataset.lcLanguageTarget;
+   if(targetLanguage==='en'||targetLanguage==='de'){
+    const target=new URL(href,location.href);target.searchParams.delete('lang');target.searchParams.set('syslang',targetLanguage);target.searchParams.set('doclang',targetLanguage);target.searchParams.set('theme',current);a.setAttribute('href',target.href);return;
+   }
    if(!href||href.startsWith('#'))return;
    if(/^(?:\/\/|[a-z][a-z0-9+.-]*:)/i.test(href)){
     let target;try{target=new URL(href,location.href)}catch(_){return;}
