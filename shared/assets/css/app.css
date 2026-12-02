@@ -632,8 +632,13 @@ body.reader-wide .paper,body.reader-wide .lc-page,body.reader-wide .repo-landing
 .overview-jump {display:flex;justify-content:center;flex-wrap:wrap;gap:0.5rem;font-size:0.86rem;padding:0.85rem 1rem;border:0.06rem solid #cdd5dc;border-radius:0.65rem;background:#edf1f3;margin:1.15rem 0 1.35rem}
 .overview-jump a {display:inline-block;color:#334d60;text-decoration:none;border:0.06rem solid #c9d2d9;background:#fff;border-radius:0.45rem;padding:0.4rem 0.65rem;line-height:1.35}
 .overview-jump a:hover,.overview-jump a:focus-visible {border-color:#668196;background:#e0e8ed;text-decoration:none}
-.overview-lang-switch {white-space:nowrap;display:flex;align-items:center;gap:.22rem;font-size:.9rem}
-.overview-lang-switch a[aria-current=page] {font-weight:700;text-decoration:underline}
+.overview-lang-switch {white-space:nowrap;display:flex;align-items:center;gap:.3rem;font-size:.85rem}
+.overview-lang-switch a,.overview-lang-switch button {display:inline-flex;align-items:center;justify-content:center;min-width:2.1rem;height:2rem;padding:.15rem .4rem;border:.06rem solid #aeb8c4;border-radius:.35rem;background:#fff;color:#334d60;text-decoration:none;cursor:pointer;font:inherit}
+.overview-lang-switch a[aria-current=page],.overview-lang-switch button[aria-pressed=true] {font-weight:700;background:#35434b;color:#f0f3f5;border-color:#35434b;text-decoration:none}
+.overview-lang-switch a:hover,.overview-lang-switch button:hover,.overview-lang-switch a:focus-visible,.overview-lang-switch button:focus-visible {border-color:#668196;background:#e0e8ed;color:#263944;text-decoration:none}
+:root[data-theme="dark"] .overview-lang-switch a,:root[data-theme="dark"] .overview-lang-switch button {background:#313d45;border-color:#64717a;color:#d4e0ea}
+:root[data-theme="dark"] .overview-lang-switch a[aria-current=page],:root[data-theme="dark"] .overview-lang-switch button[aria-pressed=true] {background:#4b606d;border-color:#8b9da7;color:#fff}
+:root[data-theme="dark"] .overview-lang-switch a:hover,:root[data-theme="dark"] .overview-lang-switch button:hover,:root[data-theme="dark"] .overview-lang-switch a:focus-visible,:root[data-theme="dark"] .overview-lang-switch button:focus-visible {background:#42515a;color:#fff;text-decoration:none}
 :root[data-theme="dark"] .overview-state {background:#303a41;border-color:#59656e;color:#e0e7eb}
 :root[data-theme="dark"] .overview-state #counts {border-color:#59656e}
 :root[data-theme="dark"] .overview-jump {background:#282f34;border-color:#48555f}
