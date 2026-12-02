@@ -6,9 +6,9 @@ An independent learning platform for mathematics, computer science, natural scie
 ![type](https://img.shields.io/badge/type-learning%20platform-blue?style=flat-square)
 ![category](https://img.shields.io/badge/category-education-blue?style=flat-square)
 ![language](https://img.shields.io/badge/language-DE%20%2F%20EN-blue?style=flat-square)
-![courses](https://img.shields.io/badge/courses-84-blue?style=flat-square)
-![modules](https://img.shields.io/badge/modules-1724-blue?style=flat-square)
-![lessons](https://img.shields.io/badge/lessons-8266-blue?style=flat-square)
+![courses](https://img.shields.io/badge/courses-94-blue?style=flat-square)
+![modules](https://img.shields.io/badge/modules-1920-blue?style=flat-square)
+![lessons](https://img.shields.io/badge/lessons-9122-blue?style=flat-square)
 ![license](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-green?style=flat-square)
 ![Last commit](https://img.shields.io/github/last-commit/monowlith-com/learning-courses?style=flat-square)
 
@@ -18,9 +18,9 @@ An independent learning platform for mathematics, computer science, natural scie
 
 ## Overview
 
-Read structured lessons in sequence or look up topics. The reader supports search, notes, bookmarks, favorites and browser-based reading progress. The interface is bilingual; all 42 courses are available in German and English.
+Read structured lessons in sequence or look up topics. The reader supports search, notes, bookmarks, favorites and browser-based reading progress. The interface is bilingual; all 47 courses are available in German and English.
 
-Die Lerntexte lassen sich der Reihe nach lesen oder gezielt nachschlagen. Der Reader bietet Suche, Notizen, Lesezeichen, Favoriten und persönlichen Lesestand. Die Oberfläche ist zweisprachig; alle 42 Kurse liegen auf Deutsch und Englisch vor.
+Die Lerntexte lassen sich der Reihe nach lesen oder gezielt nachschlagen. Der Reader bietet Suche, Notizen, Lesezeichen, Favoriten und persönlichen Lesestand. Die Oberfläche ist zweisprachig; alle 47 Kurse liegen auf Deutsch und Englisch vor.
 
 ## Contents
 
@@ -94,6 +94,16 @@ Die Lerntexte lassen sich der Reihe nach lesen oder gezielt nachschlagen. Der Re
 - [Universität · Regelungs- und Automatisierungstechnik](https://monowlith-com.github.io/learning-courses/?course=university_control-and-automation-engineering&module=M1&lesson=L1&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-control-and-automation-engineering-de)
 - [University · Scientific Computing](https://monowlith-com.github.io/learning-courses/?course=university_scientific-computing&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-scientific-computing-en)
 - [Universität · Wissenschaftliches Rechnen](https://monowlith-com.github.io/learning-courses/?course=university_scientific-computing&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-scientific-computing-de)
+- [University · Materials Science](https://monowlith-com.github.io/learning-courses/?course=university_materials-science&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-materials-science-en)
+- [Universität · Werkstoffwissenschaft](https://monowlith-com.github.io/learning-courses/?course=university_materials-science&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-materials-science-de)
+- [University · Geography](https://monowlith-com.github.io/learning-courses/?course=university_geography&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-geography-en)
+- [Universität · Geografie](https://monowlith-com.github.io/learning-courses/?course=university_geography&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-geography-de)
+- [University · Geophysics](https://monowlith-com.github.io/learning-courses/?course=university_geophysics&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-geophysics-en)
+- [Universität · Geophysik](https://monowlith-com.github.io/learning-courses/?course=university_geophysics&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-geophysics-de)
+- [University · History](https://monowlith-com.github.io/learning-courses/?course=university_history&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-history-en)
+- [Universität · Geschichte](https://monowlith-com.github.io/learning-courses/?course=university_history&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-history-de)
+- [University · Theoretical Computer Science](https://monowlith-com.github.io/learning-courses/?course=university_theoretical-computer-science&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-theoretical-computer-science-en)
+- [Universität · Theoretische Informatik](https://monowlith-com.github.io/learning-courses/?course=university_theoretical-computer-science&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-theoretical-computer-science-de)
 - [School · Biology](https://monowlith-com.github.io/learning-courses/?course=school_biology&module=M1&lesson=L1&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-school-biology-en)
 - [Schule · Biologie](https://monowlith-com.github.io/learning-courses/?course=school_biology&module=M1&lesson=L1&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-school-biology-de)
 - [School · Chemistry](https://monowlith-com.github.io/learning-courses/?course=school_chemistry&module=M1&lesson=L1&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-school-chemistry-en)
