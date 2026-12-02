@@ -6,9 +6,9 @@ An independent learning platform for mathematics, computer science, natural scie
 ![type](https://img.shields.io/badge/type-learning%20platform-blue?style=flat-square)
 ![category](https://img.shields.io/badge/category-education-blue?style=flat-square)
 ![language](https://img.shields.io/badge/language-DE%20%2F%20EN-blue?style=flat-square)
-![courses](https://img.shields.io/badge/courses-78-blue?style=flat-square)
-![modules](https://img.shields.io/badge/modules-1624-blue?style=flat-square)
-![lessons](https://img.shields.io/badge/lessons-7806-blue?style=flat-square)
+![courses](https://img.shields.io/badge/courses-84-blue?style=flat-square)
+![modules](https://img.shields.io/badge/modules-1724-blue?style=flat-square)
+![lessons](https://img.shields.io/badge/lessons-8266-blue?style=flat-square)
 ![license](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-green?style=flat-square)
 ![Last commit](https://img.shields.io/github/last-commit/monowlith-com/learning-courses?style=flat-square)
 
@@ -18,9 +18,9 @@ An independent learning platform for mathematics, computer science, natural scie
 
 ## Overview
 
-Read structured lessons in sequence or look up topics. The reader supports search, notes, bookmarks, favorites and browser-based reading progress. The interface is bilingual; all 39 courses are available in German and English.
+Read structured lessons in sequence or look up topics. The reader supports search, notes, bookmarks, favorites and browser-based reading progress. The interface is bilingual; all 42 courses are available in German and English.
 
-Die Lerntexte lassen sich der Reihe nach lesen oder gezielt nachschlagen. Der Reader bietet Suche, Notizen, Lesezeichen, Favoriten und persönlichen Lesestand. Die Oberfläche ist zweisprachig; alle 39 Kurse liegen auf Deutsch und Englisch vor.
+Die Lerntexte lassen sich der Reihe nach lesen oder gezielt nachschlagen. Der Reader bietet Suche, Notizen, Lesezeichen, Favoriten und persönlichen Lesestand. Die Oberfläche ist zweisprachig; alle 42 Kurse liegen auf Deutsch und Englisch vor.
 
 ## Contents
 
@@ -52,6 +52,8 @@ Die Lerntexte lassen sich der Reihe nach lesen oder gezielt nachschlagen. Der Re
 - [Universität – Informatik](https://monowlith-com.github.io/learning-courses/?course=university_computer-science&module=M1&lesson=L1&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-computer-science-de)
 - [University · Data Science and Artificial Intelligence](https://monowlith-com.github.io/learning-courses/?course=university_data-science-and-artificial-intelligence&module=M1&lesson=L1&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-data-science-and-artificial-intelligence-en)
 - [Universität · Data Science und Künstliche Intelligenz](https://monowlith-com.github.io/learning-courses/?course=university_data-science-and-artificial-intelligence&module=M1&lesson=L1&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-data-science-and-artificial-intelligence-de)
+- [University · Economics](https://monowlith-com.github.io/learning-courses/?course=university_economics&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-economics-en)
+- [Universität · Volkswirtschaftslehre](https://monowlith-com.github.io/learning-courses/?course=university_economics&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-economics-de)
 - [University · Electrical Engineering](https://monowlith-com.github.io/learning-courses/?course=university_electrical-engineering-core&module=M1&lesson=L1&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-electrical-engineering-en)
 - [Universität · Elektrotechnik](https://monowlith-com.github.io/learning-courses/?course=university_electrical-engineering-core&module=M1&lesson=L1&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-electrical-engineering-de)
 - [University · Electrical Engineering and Information Technology](https://monowlith-com.github.io/learning-courses/?course=university_electrical-engineering&module=M1&lesson=L1&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-electrical-engineering-and-information-technology-en)
@@ -62,6 +64,8 @@ Die Lerntexte lassen sich der Reihe nach lesen oder gezielt nachschlagen. Der Re
 - [Universität · Energiesysteme und Netztechnik](https://monowlith-com.github.io/learning-courses/?course=university_energy-systems-and-grid-engineering&module=M1&lesson=L1&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-energy-systems-and-grid-engineering-de)
 - [University · General Engineering](https://monowlith-com.github.io/learning-courses/?course=university_general-engineering&module=M1&lesson=L1&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-general-engineering-en)
 - [Universität · Allgemeine Ingenieurwissenschaften](https://monowlith-com.github.io/learning-courses/?course=university_general-engineering&module=M1&lesson=L1&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-general-engineering-de)
+- [University · Geology](https://monowlith-com.github.io/learning-courses/?course=university_geology&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-geology-en)
+- [Universität · Geologie](https://monowlith-com.github.io/learning-courses/?course=university_geology&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-geology-de)
 - [University · Industrial Engineering](https://monowlith-com.github.io/learning-courses/?course=university_industrial-engineering&module=M1&lesson=L1&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-industrial-engineering-en)
 - [Universität · Wirtschaftsingenieurwesen](https://monowlith-com.github.io/learning-courses/?course=university_industrial-engineering&module=M1&lesson=L1&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-industrial-engineering-de)
 - [University · Library and Information Science](https://monowlith-com.github.io/learning-courses/?course=university_library-and-information-science&module=M1&lesson=L1&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-library-and-information-science-en)
@@ -88,6 +92,8 @@ Die Lerntexte lassen sich der Reihe nach lesen oder gezielt nachschlagen. Der Re
 - [Universität · Kommunikations- und Medienwissenschaft](https://monowlith-com.github.io/learning-courses/?course=university_communication-and-media-studies&module=M1&lesson=L1&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-communication-and-media-studies-de)
 - [University · Control and Automation Engineering](https://monowlith-com.github.io/learning-courses/?course=university_control-and-automation-engineering&module=M1&lesson=L1&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-control-and-automation-engineering-en)
 - [Universität · Regelungs- und Automatisierungstechnik](https://monowlith-com.github.io/learning-courses/?course=university_control-and-automation-engineering&module=M1&lesson=L1&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-university-control-and-automation-engineering-de)
+- [University · Scientific Computing](https://monowlith-com.github.io/learning-courses/?course=university_scientific-computing&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-scientific-computing-en)
+- [Universität · Wissenschaftliches Rechnen](https://monowlith-com.github.io/learning-courses/?course=university_scientific-computing&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/Monowlith-com/learning-courses-university-scientific-computing-de)
 - [School · Biology](https://monowlith-com.github.io/learning-courses/?course=school_biology&module=M1&lesson=L1&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-school-biology-en)
 - [Schule · Biologie](https://monowlith-com.github.io/learning-courses/?course=school_biology&module=M1&lesson=L1&syslang=de&doclang=de&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-school-biology-de)
 - [School · Chemistry](https://monowlith-com.github.io/learning-courses/?course=school_chemistry&module=M1&lesson=L1&syslang=en&doclang=en&theme=light) · [Repository](https://github.com/monowlith-com/learning-courses-school-chemistry-en)
